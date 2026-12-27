@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobilograf portfoliosi</title>
+<style>
+:root{--fon:#f3f5f7;--matn:#16202b;--urgu:#1f4fd8}
+@media(prefers-color-scheme:dark){:root{--fon:#121a24;--matn:#eef2f6;--urgu:#5b82f0}}
+body{margin:0;background:var(--fon);color:var(--matn);font:17px/1.6 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:20px}
+header{text-align:center}
+#rasm{width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+h1{font-size:2rem;margin:12px 0 4px}
+a{display:inline-block;background:var(--urgu);color:#fff;text-decoration:none;padding:10px 20px;border-radius:8px;margin:4px}
+#videolar{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:12px}
+iframe.keng{aspect-ratio:16/9}
+h3{margin:6px 0;font-size:1rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img id="rasm" src="rasm.jpg" alt="Mobilograf surati">
+  <h1 id="ism"></h1>
+  <p id="haqida"></p>
+  <a id="tel">Qo'ng'iroq qilish</a>
+  <a id="tg">Telegramda yozish</a>
+</header>
+<h2>Ishlarim</h2>
+<div id="videolar"></div>
+</main>
+<script src="videos.js"></script>
+<script>
+const el = id => document.getElementById(id);
+el("ism").textContent = MALUMOT.ism;
+el("haqida").textContent = MALUMOT.haqida;
+el("tel").href = "tel:" + MALUMOT.telefon;
+el("tg").href = "https://t.me/" + MALUMOT.telegram;
+
+for (const v of VIDEOLAR) {
+  const m = v.link.match(/(?:shorts\/|v=|youtu\.be\/|embed\/|live\/)([\w-]{11})/);
+  if (!m) continue;
+  const quti = document.createElement("div");
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube.com/embed/" + m[1];
+  f.title = v.nom;
+  f.allowFullscreen = true;
+  f.loading = "lazy";
+  if (!v.link.includes("shorts")) f.className = "keng";
+  const h = document.createElement("h3");
+  h.textContent = v.nom;
+  quti.append(f, h);
+  el("videolar").append(quti);
+}
+if (!el("videolar").children.length) el("videolar").textContent = "Videolar tez orada qo'shiladi.";
+</script>
+</body>
+</html>
